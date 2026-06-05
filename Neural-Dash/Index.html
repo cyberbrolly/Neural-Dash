@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NeuralDash — Developer Social Monitor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="main.js"></script>
+  <script src="main.js"></script>
+  <link rel="stylesheet" href="/codes/Neural-Dash/style.css"/>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-icon">⚡</span>
+      <span class="brand-name">NeuralDash</span>
+    </div>
+
+    <nav class="platform-nav">
+      <p class="nav-label">Platforms</p>
+      {% for key, p in platforms.items() %}
+      <button class="platform-btn" data-key="{{ key }}" data-color="{{ p.color }}">
+        <span class="p-icon">{{ p.icon }}</span>
+        <span class="p-name">{{ p.name }}</span>
+        <span class="p-check">✓</span>
+      </button>
+      {% endfor %}
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="live-indicator">
+        <span class="pulse"></span> Live
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="page-title">Dashboard</h1>
+        <span class="subtitle">Real-time developer presence</span>
+      </div>
+      <div class="topbar-right">
+        <span class="last-updated" id="lastUpdated">Updating…</span>
+        <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Platform Tabs -->
+    <div class="platform-tabs" id="platformTabs">
+      <span class="tabs-empty">← Select platforms from the sidebar</span>
+    </div>
+
+    <!-- Active Platform View -->
+    <div class="platform-view" id="platformView">
+      <div class="empty-state">
+        <div class="empty-icon">📡</div>
+        <h2>No platforms selected</h2>
+        <p>Pick one or more platforms from the sidebar to start monitoring.</p>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
