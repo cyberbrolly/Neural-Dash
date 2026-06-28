@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NeuralDash — Developer Social Monitor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/>
+</head>
+<body>
+
+  <!-- LANDING PAGE (requirements form) -->
+  <div id="landingPage" class="landing-page">
+    <div class="landing-inner">
+      <div class="landing-brand">
+        <span>⚡</span> NeuralDash
+      </div>
+      <h1 class="landing-title">Find the right developer</h1>
+      <p class="landing-sub">Set your requirements once — then screen any developer profile instantly.</p>
+
+      <div class="landing-form">
+        <div class="form-field">
+          <label>Required skills / languages</label>
+          <input type="text" id="req-skills" placeholder="e.g. C++, Python, React" />
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label>Min repos</label>
+            <input type="number" id="req-repos" placeholder="e.g. 5" min="0" />
+          </div>
+          <div class="form-field">
+            <label>Min stars</label>
+            <input type="number" id="req-stars" placeholder="e.g. 10" min="0" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label>Min followers</label>
+            <input type="number" id="req-followers" placeholder="e.g. 20" min="0" />
+          </div>
+          <div class="form-field">
+            <label>Keywords in bio</label>
+            <input type="text" id="req-keywords" placeholder="e.g. open source, fullstack" />
+          </div>
+        </div>
+        <button class="landing-btn" onclick="startScreening()">Start screening →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD (hidden until requirements submitted) -->
+  <div id="dashboardPage" class="dashboard-page hidden">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-icon">⚡</span>
+        <span class="brand-name">NeuralDash</span>
+      </div>
+      <nav class="platform-list">
+        <p class="section-label">PLATFORMS</p>
+        <div class="platform-item" data-platform="github"><span>🔥</span> GitHub</div>
+        <div class="platform-item" data-platform="devto"><span>👩‍💻</span> Dev.to</div>
+        <div class="platform-item" data-platform="linkedin"><span>💼</span> LinkedIn</div>
+        <div class="platform-item" data-platform="youtube"><span>▶️</span> YouTube</div>
+        <div class="platform-item" data-platform="reddit"><span>🤖</span> Reddit</div>
+        <div class="platform-item" data-platform="hashnode"><span>📝</span> Hashnode</div>
+        <div class="platform-item" data-platform="stackoverflow"><span>📚</span> Stack Overflow</div>
+        <div class="platform-item" data-platform="producthunt"><span>🚀</span> Product Hunt</div>
+        <div class="platform-item" data-platform="dailydev"><span>📰</span> Daily Dev</div>
+      </nav>
+      <div class="sidebar-footer">
+        <span class="live-dot"></span>
+        <span id="updateLabel">Live</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h1 class="page-title">Screening dashboard</h1>
+          <p class="page-sub">Paste developer profile URLs to screen them against your requirements.</p>
+        </div>
+        <div class="topbar-right">
+          <span class="tally-badge" id="tallyBadge" style="display:none;"></span>
+          <span class="update-label" id="updateLabelTop">Updated</span>
+          <button class="theme-toggle" id="themeToggle">🌙</button>
+          <button class="edit-req-btn" onclick="goBackToLanding()">✏ Edit requirements</button>
+        </div>
+      </div>
+
+      <!-- Active requirements banner -->
+      <div class="req-banner" id="reqBanner"></div>
+
+      <div id="errorBanner" class="error-banner hidden"></div>
+
+      <div class="lookup-bar">
+        <div class="lookup-input-wrap">
+          <span class="lookup-icon">🔗</span>
+          <input class="lookup-input" id="urlInput" type="text" placeholder="Paste a profile URL (e.g. https://github.com/username)" />
+          <button class="lookup-btn" id="lookupBtn">Lookup</button>
+        </div>
+        <p class="lookup-hint">Supports: GitHub · Twitter/X · Dev.to · LinkedIn · YouTube · Reddit · Hashnode · Stack Overflow · Product Hunt · Daily Dev</p>
+      </div>
+
+      <div class="cards-grid" id="cardsGrid">
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">📡</div>
+          <h3>No profiles loaded</h3>
+          <p>Paste a developer profile URL above to get started</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>
